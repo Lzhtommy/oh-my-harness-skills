@@ -1,0 +1,89 @@
+# Development Guide — {{PROJECT_NAME}}
+
+## Prerequisites
+
+- {{TECH_STACK}} installed
+- {{PKG_MANAGER}} available in PATH
+- Git configured
+
+## Setup
+
+```bash
+# Clone and install
+git clone {{REPO_URL}}
+cd {{PROJECT_NAME}}
+{{INSTALL_CMD}}
+```
+
+## Build
+
+```bash
+{{BUILD_CMD}}
+```
+
+## Test
+
+```bash
+# Run all tests
+{{TEST_CMD}}
+
+# Run tests in watch mode (if supported)
+{{TEST_WATCH_CMD}}
+```
+
+## Type Check
+
+```bash
+{{CHECK_CMD}}
+```
+
+## Lint
+
+```bash
+# Layer dependency check
+./scripts/lint-deps.sh
+
+# Code quality check
+./scripts/lint-quality.sh
+```
+
+## Full Validation Pipeline
+
+```bash
+# Run all stages: build -> lint-deps -> lint-quality -> test
+./scripts/validate.sh
+
+# Run a single stage
+./scripts/validate.sh --stage build
+./scripts/validate.sh --stage lint-deps
+./scripts/validate.sh --stage lint-quality
+./scripts/validate.sh --stage test
+
+# Run all stages even if one fails
+./scripts/validate.sh --continue
+```
+
+## Directory Structure
+
+```
+{{PROJECT_STRUCTURE}}
+```
+
+## Environment Initialization
+
+```bash
+# First-time setup or clean-state: install deps + run full pipeline
+./scripts/validate.sh --init
+
+# Within a session (deps already installed): just run the pipeline
+./scripts/validate.sh
+```
+
+`--init` does:
+1. Installs dependencies (auto-detects npm/pnpm/bun/yarn/pip/poetry/uv/go/cargo)
+2. Runs build stage
+3. Runs lint-deps stage
+4. Runs lint-quality stage
+5. Runs test stage
+
+Run `--init` at the start of every session or after a fresh clone.

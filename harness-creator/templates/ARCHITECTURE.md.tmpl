@@ -1,0 +1,47 @@
+# Architecture — {{PROJECT_NAME}}
+
+## Overview
+
+{{PROJECT_DESCRIPTION}}
+
+## Layered Dependency System
+
+This project follows a strict 5-layer architecture. Higher layers may import from lower layers; reverse imports are forbidden.
+
+| Level | Name | Patterns | Description |
+|---|---|---|---|
+| 0 | Types | `{{LAYER_0_DIR}}` | Pure type definitions — no runtime imports from other layers |
+| 1 | Utils | `{{LAYER_1_DIR}}` | Utility functions — may import Layer 0 |
+| 2 | Config | `{{LAYER_2_DIR}}` | Configuration — may import Layers 0-1 |
+| 3 | Core | `{{LAYER_3_DIR}}` | Business logic — may import Layers 0-2 |
+| 4 | Interface | `{{LAYER_4_DIR}}` | API/CLI/UI — may import Layers 0-3, no mutual imports within Layer 4 |
+
+### Import Rules
+
+- Layer N may **only** import from layers 0 through N-1
+- Layer 4 sub-packages (api, cli, ui) must NOT import each other
+- All cross-layer imports must go through the layer's public interface
+- Circular dependencies are forbidden at any level
+
+### Enforcement
+
+Layer violations are detected by `scripts/lint-deps.sh` and enforced in the validation pipeline:
+```bash
+./scripts/validate.sh --stage lint-deps
+```
+
+## Technology Stack
+
+- **Language**: {{TECH_STACK}}
+- **Package Manager**: {{PKG_MANAGER}}
+- **Build Tool**: {{BUILD_CMD}}
+- **Test Framework**: {{TEST_CMD}}
+- **Type Checker**: {{CHECK_CMD}}
+
+## Key Patterns
+
+<!-- Document project-specific architectural patterns here -->
+
+## Data Flow
+
+<!-- Document the primary data flow through the layers -->

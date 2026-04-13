@@ -1,0 +1,75 @@
+# Design Doc: {{COMPONENT_NAME}}
+
+- **Status**: draft | approved | implemented | deprecated
+- **Author**: {{AUTHOR}}
+- **Created**: {{DATE}}
+- **Related plans**: [plan-{{PLAN_ID}}](../exec-plans/active/plan-{{PLAN_ID}}.md)
+- **Related layers**: {{LAYER_NAMES}}
+
+## Context
+
+<!-- Why is this design needed? What problem does it solve? What prompted it? -->
+
+## Goals
+
+<!-- Bulleted list of what this design achieves -->
+
+- {{GOAL_1}}
+- {{GOAL_2}}
+
+## Non-Goals
+
+<!-- What is explicitly NOT in scope. Useful to prevent scope creep. -->
+
+- {{NON_GOAL_1}}
+
+## Proposed Design
+
+<!-- The core of the doc. Describe the design with enough detail that an agent can implement it. -->
+
+### Component Structure
+
+```
+{{COMPONENT_TREE_OR_DIAGRAM}}
+```
+
+### Data Flow
+
+<!-- How data moves through the component -->
+
+### Key Types and Interfaces
+
+```{{LANGUAGE}}
+{{TYPE_DEFINITIONS}}
+```
+
+### Layer Placement
+
+- This component lives in **Layer {{LAYER_LEVEL}}** ({{LAYER_NAME}})
+- It may import from: {{ALLOWED_IMPORTS}}
+- It must NOT be imported by: {{FORBIDDEN_IMPORTERS}}
+
+## Alternatives Considered
+
+<!-- Brief summary of alternative designs and why they were rejected -->
+
+- **{{ALTERNATIVE_1}}**: Rejected because {{REASON}}
+
+## Migration / Rollout
+
+<!-- If this replaces existing code, how does the transition happen? -->
+
+## Verification
+
+<!-- How will we know this works? What does `./scripts/validate.sh` need to confirm? -->
+
+- [ ] Unit tests cover: {{TEST_COVERAGE}}
+- [ ] Integration test: {{INTEGRATION_SCENARIO}}
+- [ ] Layer check passes (lint-deps)
+- [ ] Manual verification: {{MANUAL_CHECK}}
+
+## Open Questions
+
+<!-- Things that need answering before implementation can proceed -->
+
+- {{OPEN_QUESTION_1}}

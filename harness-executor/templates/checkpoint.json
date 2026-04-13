@@ -1,0 +1,32 @@
+{
+  "_comment_1": "Checkpoint Schema — harness/tasks/checkpoints/{taskId}.json",
+  "_comment_2": "Written after each step completes (Stage 8 of the execution loop).",
+  "_comment_3": "On session resume: scan this directory for status != 'completed' to find incomplete tasks.",
+
+  "id": "task-{planId}-{stepId}",
+  "planId": "plan-{8-char-hex}",
+  "stepId": "step-001",
+  "status": "running|completed|failed",
+  "checkpoint": {
+    "completedSteps": ["step-001", "step-002"],
+    "lastValidation": "ISO-8601 timestamp",
+    "lastRunId": "run-{8-char-hex}"
+  },
+  "startedAt": "ISO-8601 timestamp",
+  "updatedAt": "ISO-8601 timestamp",
+
+  "_recovery_protocol": [
+    "1. Scan harness/tasks/checkpoints/ for entries with status != 'completed'",
+    "2. Load the associated plan from docs/exec-plans/active/plan-{planId}.md",
+    "3. Use checkpoint.completedSteps to know which steps finished",
+    "4. Re-run validation on the last completed step to verify state consistency",
+    "5. Resume from the first non-completed step",
+    "6. If plan file is missing: mark checkpoint as orphaned, log warning, ask user"
+  ],
+
+  "_status_meanings": {
+    "running": "Step is currently executing — may indicate a crashed session",
+    "completed": "Step finished successfully, validation passed",
+    "failed": "Step completed but validation failed — requires intervention"
+  }
+}

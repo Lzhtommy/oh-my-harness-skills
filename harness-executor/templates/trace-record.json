@@ -1,0 +1,44 @@
+{
+  "_comment": "Trace Record Format — harness/trace/runs/{runId}.json",
+  "runId": "run-{8-char-hex}",
+  "planId": "{plan-id}",
+  "startedAt": "{ISO-8601 timestamp}",
+  "completedAt": "{ISO-8601 timestamp}",
+  "steps": [
+    {
+      "stepId": "step-001",
+      "status": "passed|failed",
+      "duration": 0,
+      "validationResults": {
+        "gates": [
+          {
+            "type": "build|lint-deps|lint-quality|test|verify",
+            "passed": true,
+            "duration": 0,
+            "required": true,
+            "output": "{truncated output, max 500 chars}"
+          }
+        ],
+        "allPassed": true,
+        "duration": 0
+      }
+    }
+  ],
+  "success": true,
+
+  "_failure_record_comment": "Failure Record Format — harness/trace/failures/{failureId}.json",
+  "_failure_record": {
+    "failureId": "failure-{8-char-hex}",
+    "runId": "run-{8-char-hex}",
+    "planId": "{plan-id}",
+    "failedAt": "{ISO-8601 timestamp}",
+    "failedSteps": [
+      {
+        "stepId": "step-001",
+        "duration": 0,
+        "validationResults": null
+      }
+    ],
+    "rootCause": "Analysis pending"
+  }
+}

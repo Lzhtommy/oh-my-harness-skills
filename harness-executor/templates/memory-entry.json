@@ -1,0 +1,25 @@
+{
+  "_comment_1": "Memory Entry Schema — harness/memory/{scenarios|processes|failures}/{id}.json",
+  "_comment_2": "Generic schema used by all three memory types. The 'type' field distinguishes them.",
+  "_comment_3": "Scenarios: event logs, teachings, platform quirks. Tag example: ['macos', 'filesystem'].",
+  "_comment_4": "Processes: successful operation sequences. Tag example: ['success', 'add-endpoint', 'step-003'].",
+  "_comment_5": "Failures: errors for critic analysis. Tag example: ['failure', 'step-003', 'lint-deps'].",
+
+  "id": "mem-{8-char-hex}",
+  "type": "scenario|process|failure",
+  "title": "Short human-readable title",
+  "content": "Detailed content with context. For scenarios: what happened and why it matters. For processes: the sequence of steps that worked. For failures: what went wrong and which gates failed.",
+  "tags": ["tag1", "tag2"],
+  "createdAt": "ISO-8601 timestamp",
+  "relatedPlanId": "plan-{id} or null",
+  "relatedRunId": "run-{id} or null",
+
+  "_tag_conventions": {
+    "step-based": ["success", "step-001"],
+    "gate-based": ["build", "failure"],
+    "pattern-based": ["add-endpoint", "success"],
+    "topic-based": ["macos", "filesystem", "auth"]
+  },
+
+  "_compilation_note": "When 3+ process memories share sorted tags and all indicate success, check-compile.sh will compile them into a deterministic script at harness/memory/compiled/{patternId}.sh"
+}

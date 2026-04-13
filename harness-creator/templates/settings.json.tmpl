@@ -1,0 +1,17 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(./scripts/validate.sh*)",
+      "Bash(./scripts/lint-deps.sh*)",
+      "Bash(./scripts/lint-quality.sh*)",
+      "Bash(git log*)",
+      "Bash(git status*)",
+      "Bash(git diff*)"
+    ],
+    "deny": [
+      "Bash(rm -rf *)",
+      "Bash(git push --force*)",
+      "Bash(git reset --hard*)"
+    ]
+  }
+}

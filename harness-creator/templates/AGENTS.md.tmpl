@@ -1,0 +1,111 @@
+# {{PROJECT_NAME}}
+
+{{PROJECT_DESCRIPTION}}
+
+## Startup Workflow
+
+Before writing code:
+
+1. **Confirm working directory** with `pwd`
+2. **Read this file** completely
+3. **Read [ARCHITECTURE.md](docs/ARCHITECTURE.md)** for system map and layer rules
+4. **Initialize environment** with `./scripts/validate.sh --init` (installs deps + runs full pipeline)
+5. **Check for pending work**:
+   - `ls docs/exec-plans/active/` — in-progress execution plans
+   - `ls harness/tasks/checkpoints/` — incomplete checkpoints to resume
+   - `ls -t harness/memory/scenarios/ | head -1` — latest session memory
+6. **Review recent commits** with `git log --oneline -10`
+
+If baseline verification is failing, repair that first before adding new scope.
+
+## Working Rules
+
+- **One task at a time**: Pick exactly one plan from `docs/exec-plans/active/` (resume in-progress) or create a new one
+- **Verification required**: Don't claim done without running `./scripts/validate.sh`
+- **Record as you go**: Write scenario/process/failure memories to `harness/memory/` during work
+- **Stay in scope**: Don't modify files unrelated to the current plan
+- **Leave clean state**: Next session must be able to run `./scripts/validate.sh --init` immediately
+
+## Tech Stack
+
+- **Language**: {{TECH_STACK}}
+- **Package Manager**: {{PKG_MANAGER}}
+- **Build**: `{{BUILD_CMD}}`
+- **Test**: `{{TEST_CMD}}`
+- **Type Check**: `{{CHECK_CMD}}`
+
+## Architecture
+
+See [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) for full layer definitions.
+
+**Layer Rule**: Higher layers may import lower layers; reverse is forbidden.
+
+| Layer | Name | Directory |
+|---|---|---|
+| 0 | Types | {{LAYER_0_DIR}} |
+| 1 | Utils | {{LAYER_1_DIR}} |
+| 2 | Config | {{LAYER_2_DIR}} |
+| 3 | Core | {{LAYER_3_DIR}} |
+| 4 | Interface | {{LAYER_4_DIR}} |
+
+## State Layout
+
+Instead of a monolithic tracker file, state lives in purpose-specific locations:
+
+| What | Where | Format |
+|---|---|---|
+| Task backlog / tasks in flight | `docs/exec-plans/active/plan-*.md` | Markdown plans (each = one feature/task) |
+| Completed tasks | `docs/exec-plans/completed/plan-*.md` | Archived plans |
+| Current step state | `harness/tasks/checkpoints/*.json` | Checkpoint JSON |
+| Session narrative / handoff | `harness/memory/scenarios/session-*.md` | Session memory |
+| What changed & why | `git log` + commit messages | — |
+| Decisions and teachings | `harness/memory/scenarios/*.json` | Scenario memory |
+| Successful patterns | `harness/memory/processes/*.json` | Process memory |
+| Failures for analysis | `harness/memory/failures/*.json` | Failure memory |
+
+## Definition of Done
+
+A task is done only when ALL of the following are true:
+
+- [ ] Target behavior is implemented
+- [ ] Verification passed: `./scripts/validate.sh` exits 0
+- [ ] Plan moved from `docs/exec-plans/active/` to `docs/exec-plans/completed/`
+- [ ] Session memory written to `harness/memory/scenarios/session-{date}.md`
+- [ ] Committed with descriptive message
+
+## End of Session
+
+Before ending a session:
+
+1. Write session memory to `harness/memory/scenarios/session-{YYYY-MM-DD}.md` (narrative summary)
+2. Ensure all checkpoints in `harness/tasks/checkpoints/` reflect current state
+3. If a plan is complete, move it to `docs/exec-plans/completed/`
+4. Commit with descriptive message
+5. Leave repo clean — next session runs `./scripts/validate.sh --init` immediately
+
+## Verification Commands
+
+All commands below are resolved from `harness.config.json`. To customize (e.g., switch test runners), edit that file — no code changes needed. See [harness-creator/references/adding-a-language.md](harness-creator/references/adding-a-language.md) for the schema.
+
+```bash
+# Initialize + full pipeline (first-time setup or clean state)
+./scripts/validate.sh --init
+
+# Full validation pipeline
+./scripts/validate.sh
+
+# Individual stages
+./scripts/validate.sh --stage build
+./scripts/validate.sh --stage lint-deps
+./scripts/validate.sh --stage lint-quality
+./scripts/validate.sh --stage test
+```
+
+## Escalation
+
+If you encounter:
+- **Architecture decisions**: Consult [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) or ask user
+- **Unclear requirements**: Check [docs/PRODUCT_SENSE.md](docs/PRODUCT_SENSE.md) or ask user
+- **Repeated test failures**: Write a failure memory to `harness/memory/failures/`, flag for human review
+- **Scope ambiguity**: Re-read the relevant plan in `docs/exec-plans/active/`
+- **Layer violations**: Check [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) for correct layer mapping
