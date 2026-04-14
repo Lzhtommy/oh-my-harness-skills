@@ -12,8 +12,6 @@ Harness 是一套将**架构约束、文档规范、自动化验证**编入代�
 
 与其依赖越来越精妙的 prompt，Harness Engineering 积累的是**轨迹知识**（traces、memories、已编译的 patterns）—— 这些知识无法通过切换模型来复制。团队的竞争优势从 prompt engineering 转向 trajectory engineering。
 
-本项目基于泛圣伟的 [Qoder 工程实践：Harness Engineering 指南](https://developer.aliyun.com/article/1724843)。
-
 ## 两个技能
 
 本仓库包含两个互补的 Claude Code 技能：
@@ -282,7 +280,6 @@ Harness 会随时间变得更聪明：
 
 - 核心概念来自泛圣伟的 [Qoder 工程实践：Harness Engineering 指南](https://developer.aliyun.com/article/1724843)
 - 技能结构遵循 [Anthropic 的 Claude Code 技能规范](https://github.com/anthropics/skills)
-- 参考了 [learn-harness-engineering](https://github.com/) 的实现
 
 ## 许可证
 
